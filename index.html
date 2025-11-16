@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Todo App - Skeleton</title>
+    <style>
+        /* Minimal styling for layout */
+        :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;max-width:42rem;margin:0 auto}
+        body{margin:2rem}
+        .app{box-shadow:0 2px 8px rgba(0,0,0,.06);padding:1rem;border-radius:6px}
+        header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+        form{display:flex;gap:.5rem}
+        input[type="text"]{flex:1;padding:.5rem;border:1px solid #ddd;border-radius:4px}
+        button{padding:.5rem .65rem;border:1px solid #bbb;border-radius:4px;background:#f7f7f7;cursor:pointer}
+        ul{list-style:none;padding:0;margin:0}
+        li.todo-item{display:flex;align-items:center;gap:.5rem;padding:.5rem;border-bottom:1px solid #f0f0f0}
+        li.todo-item .text{flex:1}
+        li.completed .text{text-decoration:line-through;color:#777}
+        .controls{display:flex;gap:.5rem;align-items:center;margin:.5rem 0}
+        .filters button.active{font-weight:600}
+        .meta{color:#666;font-size:.875rem;margin-top:.5rem}
+    </style>
+</head>
+<body>
+    <main class="app" id="app">
+        <header>
+            <h1>Todos</h1>
+            <div class="meta" id="items-left">0 items left</div>
+        </header>
+
+        <!-- Add todo -->
+        <form id="todo-form" aria-label="Add todo">
+            <input id="todo-input" type="text" placeholder="What needs to be done?" autocomplete="off" />
+            <button type="submit">Add</button>
+        </form>
+
+        <!-- Controls: filters and clear -->
+        <div class="controls">
+            <div class="filters" role="tablist" aria-label="Filter todos">
+                <button data-filter="all" class="active">All</button>
+                <button data-filter="active">Active</button>
+                <button data-filter="completed">Completed</button>
+            </div>
+            <div style="margin-left:auto">
+                <button id="clear-completed">Clear completed</button>
+            </div>
+        </div>
+
+        <!-- Todo list -->
+        <ul id="todo-list" aria-live="polite"></ul>
+
+        <!-- Template for a todo item -->
+        <template id="todo-template">
+            <li class="todo-item" data-id="">
+                <input type="checkbox" class="toggle" />
+                <span class="text"></span>
+                <button class="edit" aria-label="Edit">Edit</button>
+                <button class="delete" aria-label="Delete">✕</button>
+            </li>
+        </template>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html></div>
